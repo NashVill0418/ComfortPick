@@ -55,3 +55,20 @@ Team interest: 4/5
 
 Feasibility: 4/5
 
+SchedWise: An Automated Class Scheduling and Room Conflict Detection System
+
+Idea: A web-based system that generates class schedules from subjects, instructors, rooms, and time slots, and detects conflicts (double-booked rooms, overlapping instructor loads). It can use a constraint-based or genetic algorithm to propose conflict-free schedules.
+
+Problem it addresses: Manual scheduling is slow and error-prone, and conflicts are often found only after enrollment starts.
+
+Closest existing work: aSc Timetables, FET (Free Timetabling Software), and university ERP scheduling modules. Many are desktop-based or not tailored to a small department's rules.
+
+Data needed: Subject list and units, instructor availability and load limits, room capacity and type (lecture or lab), time slots, and section lists.
+
+Compute needed: Laptop, PHP, MySQL, JavaScript, and Python for the scheduling algorithm.
+
+Biggest risk: Real scheduling rules are complicated and full of exceptions, so the scope must be limited to one department or program to stay manageable.
+
+Team interest: 4/5
+
+Feasibility: 3/5
