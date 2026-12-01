@@ -37,5 +37,21 @@ Team interest: 5/5
 
 Feasibility: 4/5
 
+AtRisk: An Academic Performance Prediction and Early Warning System for Students
 
+Idea: A web-based system where instructors enter grades, quiz scores, and attendance. A model predicts which students may fail or drop a subject, and the system sends the instructor and student an early warning with suggested interventions (consultation, tutoring).
+
+Problem it addresses: Instructors usually discover struggling students only after midterms or finals, when it is too late to help.
+
+Closest existing work: Learning management systems such as Moodle (analytics plugins) and commercial early alert platforms (such as Civitas Learning). These are expensive or hard to configure for a single department.
+
+Data needed: Anonymized grades, assessment scores, attendance, and final outcomes from past classes. The public UCI Student Performance dataset can be used for initial training.
+
+Compute needed: Laptop, PHP, MySQL, JavaScript, Python with scikit-learn (Google Colab for training).
+
+Biggest risk: Privacy and ethics of student records, and obtaining enough real data. Predictions must be presented as support, not as labels on students.
+
+Team interest: 4/5
+
+Feasibility: 4/5
 
