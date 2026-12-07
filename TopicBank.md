@@ -1,18 +1,31 @@
-Project Title: BudgetWise: A Machine Learning-Based Student Budget Tracking and Expense Prediction System
+Project Title: BudgetWise: A Machine Learning-Based Student Budget Tracking and Expense Prediction System with Overspending Alerts
 
-Idea: A web-based budget tracking system that uses machine learning to analyze students' spending habits and predict their possible expenses for the upcoming week or month.
+Idea: A web-based budget tracking system for students who live on daily, weekly, or monthly allowances. Students log their expenses by category (food, transportation, school supplies, personal needs, others). The system analyzes their spending history and predicts their total expenses for the next week and month, plus category-level forecasts. It also gives practical alerts such as:
 
-Problem it addresses: College students who receive daily or weekly allowances often struggle to monitor their expenses and avoid overspending. Traditional budget trackers record expenses but may not help students anticipate their future spending.
+an estimated "days until your allowance runs out"
+a suggested daily spending limit
+a warning when spending is on track to exceed the allowance
 
-Closest existing work:
-Student Budget Planner (2026) – Uses machine learning and Linear Regression to predict student expenses.
-YNAB – An existing budgeting application that provides expense tracking, budget planning, and spending reports.
+The system compares several prediction models (moving average baseline, Linear Regression, Random Forest, XGBoost, and ARIMA or Prophet) and uses the best-performing one. It follows an Agile (Scrum) process, with UML design, testing, and evaluation using ISO/IEC 25010 and the System Usability Scale (SUS).
 
-Data needed: Students weekly or monthly allowances, daily expense amounts, expense categories (food, transportation, school supplies, and personal needs), transaction dates, and previous spending records.
+Problem it addresses: College students on allowances often fail to track their expenses and realize they have overspent only when the money runs out. Traditional budget trackers record and report past spending but do not help students anticipate future spending. Most are also designed for adults with salaries, bills, and savings goals, not for short allowance cycles.
 
-Compute needed:Laptop, Python, Jupyter Notebook and/or Google Colab, machine learning libraries, PHP, and MySQL.
+Closest existing work: Student Budget Planner (2026): Uses machine learning and Linear Regression to predict student expenses. (I could not verify its details, so read the actual paper or app and cite it properly.) BudgetWise differs by comparing multiple models against a baseline, adding allowance-cycle awareness, and giving early overspending alerts. YNAB: Provides expense tracking, budget planning, and reports, but it is built for income-and-bills budgeting and offers little forecasting for students
 
-Biggest risk: Obtaining enough accurate and consistent student spending records to train and evaluate the machine learning model, since students have different allowances and spending habits.
+Data needed: Allowance amount and frequency (daily, weekly, monthly), Daily expense amounts, categories, and transaction dates. Previous spending records (at least 14 days per student before predicting)
+
+Context flags: allowance days, exam weeks, holidays
+
+Source: 30 to 50 students logging expenses for 4 to 8 weeks (with informed consent and anonymization), a retrospective survey of past 2 to 4 weeks, and synthetic spending profiles for early pipeline testing only (not for final accuracy claims)
+
+Compute needed: Laptop, Python (pandas, scikit-learn, XGBoost, statsmodels or Prophet) with Google Colab for experiments. Flask or FastAPI to serve the model. PHP, MySQL, and JavaScript for the web application
+Testing tools: PHPUnit and pytest
+
+Biggest risk: Obtaining enough accurate and consistent student spending records to train and evaluate the model, since students have different allowances and spending habits and may forget to log expenses.
+
+Mitigation: Start data collection early with a simple Google Form or spreadsheet, before the app is finished.
+Mitigation: Use group averages by allowance bracket for new users (cold start), then switch to personalized predictions as data grows.
+Mitigation: Use time-based train/test splits and show that the model beats the moving-average baseline.
 
 Team interest: 5/5
 
