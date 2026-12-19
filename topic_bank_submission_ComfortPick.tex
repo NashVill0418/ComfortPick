@@ -1,0 +1,421 @@
+
+\documentclass[a4paper,10pt]{article}
+
+% ================= PAGE LAYOUT =================
+\usepackage[margin=18mm,top=16mm,bottom=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\renewcommand{\arraystretch}{1.2}
+
+% ================= TEAM DETAILS =================
+\newcommand{\TeamName}{Comfort Pick}
+\newcommand{\Section}{BSCS241A}
+\newcommand{\Repository}{https://github.com/NashVill0418/ComfortPick/blob/setup/TopicBank.md}
+\newcommand{\DateSubmitted}{December 18, 2026}
+\newcommand{\Adviser}{Justine Macam}
+
+\newcommand{\MemberOne}{Cordial, Raven}
+\newcommand{\RoleOne}{Research, Technical}
+
+\newcommand{\MemberTwo}{Daelo, Yestin}
+\newcommand{\RoleTwo}{Project Lead, Research, Technical}
+
+\newcommand{\MemberThree}{Villanueva, Nash}
+\newcommand{\RoleThree}{Research, Technical}
+
+% ================= HELPER COMMANDS =================
+
+\newcommand{\caps}[1]{
+    \textbf{\footnotesize\MakeUppercase{#1}}
+}
+
+\newcommand{\field}[2]{
+    \par\vspace{2pt}
+    \noindent\fbox{
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{
+            \setlength{\parskip}{2pt}
+            \caps{#1}\par
+            #2
+        }
+    }
+}
+
+\newcommand{\topichead}[3]{
+    \clearpage
+    \noindent\rule{\linewidth}{1.2pt}\par
+    \vspace{2pt}
+
+    \caps{Topic #1}\hfill\textbf{Rank #1}\par
+
+    {\Large\bfseries #2\par}
+
+    Team Interest: #3\par
+
+    \noindent\rule{\linewidth}{0.4pt}\par
+}
+
+\newcommand{\tickbox}[1]{
+    {\setlength{\unitlength}{1pt}
+    \raisebox{-0.5pt}{
+        \begin{picture}(8,8)
+        \put(0,0){\framebox(8,8){}}
+        #1
+        \end{picture}
+    }}
+}
+
+\newcommand{\yes}{
+    \tickbox{\put(0,0.3){\makebox(8,8){\footnotesize$\times$}}}
+}
+
+\newcommand{\no}{
+    \tickbox{}
+}
+
+\newcommand{\writeline}[1]{
+    \rule[-0.4ex]{#1}{0.4pt}
+}
+
+% ================= DOCUMENT =================
+\begin{document}
+
+% =================================================
+% PAGE 1 - TEAM INFORMATION
+% =================================================
+
+\begin{center}
+    \caps{CCSFEN1L Software Engineering}\\
+    2nd Term, A.Y. 2026--2027
+
+    \vspace{6pt}
+
+    {\LARGE\bfseries Topic Bank Submission}
+
+    {\large Three Thesis Ideas, Ranked}
+\end{center}
+
+\noindent\rule{\linewidth}{1.2pt}
+
+\vspace{5pt}
+
+\begin{tabular}{p{35mm}p{115mm}}
+    \textbf{Team Name} & \TeamName\\
+    \textbf{Section} & \Section\\
+    \textbf{Repository} & \Repository\\
+    \textbf{Adviser} & \Adviser\\
+    \textbf{Date Submitted} & \DateSubmitted
+\end{tabular}
+
+\vspace{8pt}
+
+\begin{tabular}{p{90mm}p{60mm}}
+    \hline
+    \caps{Member} & \caps{Role}\\
+    \hline
+    \MemberOne & \RoleOne\\
+    \MemberTwo & \RoleTwo\\
+    \MemberThree & \RoleThree\\
+    \hline
+\end{tabular}
+
+\vspace{10pt}
+
+\field{INSTRUCTIONS}{
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item Choose and rank the team's three strongest thesis ideas.
+    \item Complete all required fields for each topic.
+    \item Include at least two IEEE references per topic.
+    \item Rate team interest and feasibility from 1 to 5.
+    \item Every member must review the final submission.
+\end{enumerate}
+}
+
+\vspace{5pt}
+
+\field{SUBMISSION NOTE}{
+The team must complete all placeholders, verify the references, and provide an accurate explanation of the laboratory work related to each proposed topic.
+}
+
+% =================================================
+% PAGE 2 - ATRISK (RANK 1)
+% =================================================
+
+\topichead{1}{
+AtRisk: An Academic Performance Prediction and Early Warning System for Students
+}{4/5 | Feasibility: 4/5}
+
+\field{IDEA }{
+We will build and evaluate a web-based academic monitoring system that uses machine learning to predict students who may be at risk of failing and provides early warnings and suggested academic interventions.
+}
+
+\field{PROBLEM IT ADDRESSES}{
+Instructors may only recognize students who are struggling academically after several low grades or near the end of the semester. This can limit the time available for academic support. AtRisk aims to identify possible academic difficulties earlier through the analysis of grades, assessment scores, and attendance records.
+}
+
+\field{CLOSEST EXISTING WORK}{
+The UCI Student Performance dataset has been used in research involving student academic performance prediction. Moodle also provides learning analytics features that help educators monitor student progress. AtRisk will focus on early warnings and suggested interventions for a selected academic department.
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=8mm,itemsep=1pt]
+    \item P. Cortez and A. M. G. Silva, ``Using data mining to predict secondary school student performance,'' in Proc. 5th Annual Future Business Technology Conference, 2008.
+
+    \item Moodle, ``Learning Analytics.'' [Online]. Available: \url{https://moodle.com/}.
+\end{enumerate}
+}
+
+\field{DATA NEEDED}{
+The system requires anonymized grades, assessment scores, attendance records, and final academic outcomes from previous classes. The UCI Student Performance dataset may be used for initial model development. Institutional records will require proper authorization and privacy safeguards.
+}
+
+\field{COMPUTE NEEDED}{
+\yes~Google Colab
+\quad
+\yes~Laptop
+\quad
+\no~Simulator
+\quad
+\no~Device
+
+Details: PHP, MySQL, and JavaScript will be used for the web application. Python and scikit-learn will be used for model development and evaluation.
+}
+
+\field{BIGGEST RISK}{
+The biggest risk is obtaining enough reliable student records while protecting student privacy. Predictions may also be inaccurate, so the results should only support instructors' decisions and should not be used to label students permanently.
+}
+
+\field{EXPLANATION OF OUR WORK}{
+In Lab 02, we developed a classical machine learning pipeline using the UCI Predict Students' Dropout and Academic Success dataset. The dataset contained 4,424 student records with 36 features, and each student was classified into one of three categories: Graduate, Dropout, or Enrolled. After evaluating the models, Random Forest achieved the better validation macro F1-score of 0.726 using a maximum depth of 20. During final testing, it achieved an accuracy of 75.1 percent and a macro F1-score of 0.704. It became the main inspiration for our proposed AtRisk system because we experienced how machine learning can analyze student-related information and classify students based on possible academic outcomes. AtRisk is our first choice because it has strong potential to help instructors identify students who may struggle academically and provide early academic support.
+}
+
+% =================================================
+% PAGE 3 - BUDGETWISE (RANK 2)
+% =================================================
+
+\topichead{2}{
+BudgetWise: A Machine Learning-Based Student Budget Tracking and Expense Prediction System with Overspending Alerts
+}{5/5 | Feasibility: 4/5}
+
+\field{IDEA }{
+We will build and evaluate a web-based student budget tracking system that uses machine learning to predict future expenses and provide early overspending alerts for students who depend on daily, weekly, or monthly allowances.
+}
+
+\field{PROBLEM IT ADDRESSES}{
+College students who depend on allowances often struggle to monitor their daily expenses. They may realize that they have overspent only when their allowance is nearly depleted. Traditional budget trackers record previous expenses but provide limited assistance in predicting future spending. BudgetWise addresses this problem by analyzing spending history and providing forecasts and practical alerts.
+}
+
+\field{CLOSEST EXISTING WORK}{
+YNAB provides expense tracking, budget planning, and spending reports. Existing student expense prediction research also explores machine learning for financial tracking. BudgetWise differs by comparing multiple prediction models and focusing on student allowance cycles.
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=8mm,itemsep=1pt]
+    \item D. R. S. Kumar and A. Subbiah, ``Development of an AI-Integrated Student Expense Tracking System with Predictive Insights,'' Semarak International Journal of Machine Learning, 2026.
+
+    \item YNAB, ``Features.'' [Online]. Available: \url{https://www.ynab.com/features}.
+\end{enumerate}
+}
+
+\field{DATA NEEDED}{
+The system will collect allowance amounts, allowance frequency, expense amounts, expense categories, and transaction dates. Approximately 30--50 college students will be invited to record their expenses for 4--8 weeks with informed consent and anonymized records.
+
+At least 14 days of spending history will be targeted before personalized predictions. Context information may include allowance days, examination weeks, and holidays. Synthetic profiles will only be used for initial pipeline testing.
+}
+
+\field{COMPUTE NEEDED}{
+\yes~Google Colab
+\quad
+\yes~Laptop
+\quad
+\no~Simulator
+\quad
+\no~Device
+
+Details: Python, pandas, scikit-learn, XGBoost, and statsmodels or Prophet will be used for model development. PHP, MySQL, JavaScript, and Flask or FastAPI will support the web application and prediction service. Testing will use pytest and PHPUnit.
+}
+
+\field{BIGGEST RISK}{
+The biggest risk is obtaining enough accurate and consistent student spending records. Students may forget to record expenses, and their allowance amounts and spending habits may differ. This could affect the accuracy and reliability of the prediction models.
+}
+
+\field{EXPLANATION OF OUR WORK}{
+During our laboratory demonstration, we explored PyTorch and ResNet-18 to understand how machine learning models recognize patterns and make predictions. This inspired BudgetWise because we realized that machine learning can also analyze students' previous expenses to predict future spending. Instead of recognizing images, our proposed system would use spending history to forecast expenses and provide overspending alerts. We ranked BudgetWise as our second choice because it addresses a common problem among college students, which is managing their allowances and daily expenses. We believe it is practical to develop and gives us an opportunity to apply machine learning to predict future spending and provide overspending alerts.
+}
+
+% =================================================
+% PAGE 4 - SCHEDWISE (RANK 3)
+% =================================================
+
+\topichead{3}{
+SchedWise: An Automated Class Scheduling and Room Conflict Detection System
+}{4/5 | Feasibility: 3/5}
+
+\field{IDEA }{
+We will build and evaluate a web-based class scheduling system that automatically generates class schedules and detects conflicts involving instructors, classrooms, and time slots using constraint-based or genetic algorithms.
+}
+
+\field{PROBLEM IT ADDRESSES}{
+Manual class scheduling can be time-consuming and prone to errors. Schools may experience double-booked classrooms, overlapping instructor schedules, and conflicting class hours. These problems can affect both instructors and students. SchedWise aims to simplify the scheduling process by automating schedule generation and identifying conflicts before schedules are finalized.
+}
+
+\field{CLOSEST EXISTING WORK}{
+FET is a free automated timetabling software that generates school timetables based on scheduling constraints. aSc Timetables also provides automated scheduling and conflict management. SchedWise will focus on a simpler web-based solution designed for the scheduling rules of a selected department or academic program.
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=8mm,itemsep=1pt]
+    \item L. Di Gaspero and A. Schaerf, ``Tabu search techniques for examination timetabling,'' in Practice and Theory of Automated Timetabling, 2001.
+
+    \item FET, ``Free Timetabling Software.'' [Online]. Available: \url{https://lalescu.ro/liviu/fet/}.
+\end{enumerate}
+}
+
+\field{DATA NEEDED}{
+The system requires subject lists, subject units, instructor availability, instructor teaching load limits, classroom capacity, room types, available time slots, and section information.
+
+These records may be collected from an approved academic department or prepared using sample scheduling data for initial development.
+}
+
+\field{COMPUTE NEEDED}{
+\yes~Google Colab
+\quad
+\yes~Laptop
+\quad
+\no~Simulator
+\quad
+\no~Device
+
+Details: PHP, MySQL, and JavaScript will be used for the web application. Python may be used to implement and test the constraint-based or genetic algorithm scheduling process.
+}
+
+\field{BIGGEST RISK}{
+The biggest risk is handling the complicated scheduling rules and exceptions of an academic department. Instructor availability, room limitations, and subject requirements may make it difficult to generate a conflict-free schedule within the project period.
+}
+
+\field{EXPLANATION OF OUR WORK}{
+In Lab 03, we worked with a deep learning model called ResNet-18 to understand how a machine learning model can be trained and evaluated. We compared two models using validation accuracy, loss, training time, and macro F1-score. Our results showed that the transfer learning model performed better, achieving a macro F1-score of 0.890 compared to 0.621 for the model trained from scratch. We can apply the same general problem-solving approach when developing SchedWise, particularly when evaluating whether a generated schedule follows the required constraints. This is our third choice because it addresses the problem of conflicting schedules within classes.
+}
+
+% =================================================
+% PAGE 5 - RANKING SUMMARY AND SIGN-OFF
+% =================================================
+
+\clearpage
+
+{\Large\bfseries Ranking Summary}
+
+\vspace{8pt}
+
+\small
+\begin{tabular}{p{12mm}p{68mm}p{20mm}ccc}
+    \hline
+    \caps{Rank} &
+    \caps{Working Title} &
+    \caps{From} &
+    \caps{Interest} &
+    \caps{Feasibility} &
+    \caps{Total}\\
+    \hline
+    1 & AtRisk & Proposed & 4 & 4 & 8\\
+    2 & BudgetWise & Proposed & 5 & 4 & 9\\
+    3 & SchedWise & Proposed & 4 & 3 & 7\\
+    \hline
+\end{tabular}
+\normalsize
+
+\vspace{8pt}
+
+\field{WHY RANK 1 IS OUR FIRST CHOICE}{
+AtRisk is our first choice because it focuses on helping instructors identify students who may be experiencing academic difficulties. Through machine learning, the system can analyze academic records and provide early warnings that may help instructors give timely support. We believe this topic is relevant to the academic environment and allows us to apply the machine learning concepts we learned in our laboratory activities.
+}
+
+\vspace{8pt}
+
+{\large\bfseries Team Sign-off}
+
+We confirm that every member has reviewed this submission and that all sources used are properly cited.
+
+\vspace{8pt}
+
+\renewcommand{\arraystretch}{2}
+
+% ================= SIGNATURE AND DATE TABLE =================
+
+\begin{tabular}{p{60mm}p{60mm}p{45mm}}
+    \caps{Member} &
+    \caps{Signature} &
+    \caps{Date}\\
+    \hline
+
+    \MemberOne &
+    \shortstack[c]{
+        \includegraphics[width=30mm,height=10mm,keepaspectratio]{raven_signature.png}\\[-2pt]
+        \rule{45mm}{0.4pt}
+    } &
+    \shortstack[c]{
+        \DateSubmitted\\[-2pt]
+        \rule{38mm}{0.4pt}
+    }\\
+
+    \MemberTwo &
+    \shortstack[c]{
+        \includegraphics[width=30mm,height=10mm,keepaspectratio]{yestin_signature.png}\\[-2pt]
+        \rule{45mm}{0.4pt}
+    } &
+    \shortstack[c]{
+        \DateSubmitted\\[-2pt]
+        \rule{38mm}{0.4pt}
+    }\\
+
+    \MemberThree &
+    \shortstack[c]{
+        \includegraphics[width=30mm,height=10mm,keepaspectratio]{nash_signature.png}\\[-2pt]
+        \rule{45mm}{0.4pt}
+    } &
+    \shortstack[c]{
+        \DateSubmitted\\[-2pt]
+        \rule{38mm}{0.4pt}
+    }\\
+
+\end{tabular}
+
+\vspace{12pt}
+
+\field{FOR THE INSTRUCTOR}{
+Decision:
+
+\no~Approved as ranked
+
+\no~Approved, use Rank: \writeline{10mm}
+
+\no~Revise and resubmit
+
+\vspace{5pt}
+
+Remarks:
+
+\vspace{10pt}
+
+\writeline{\linewidth}
+
+\vspace{10pt}
+
+\writeline{\linewidth}
+
+\vspace{10pt}
+
+Signature: \writeline{45mm}
+\hfill
+Date: \writeline{25mm}
+}
+
+\end{document}
